@@ -1,0 +1,3 @@
+# Extra packages for the cloud target
+dbt-snowflake==1.12.6
+snowflake-connector-python>=3.12

@@ -1,0 +1,22 @@
+{
+  "seed": 20260105,
+  "n_users": 220000,
+  "start_date": "2026-01-05",
+  "end_date": "2026-08-02",
+  "experiment": {
+    "name": "checkout_redesign_v1",
+    "salt": "checkout_redesign_v1",
+    "start_date": "2026-04-06",
+    "enrol_end_date": "2026-05-10",
+    "end_date": "2026-05-17",
+    "true_order_logit_effect": {"web_desktop": 0.11, "web_mobile": 0.11, "ios": 0.11, "android": 0.0},
+    "true_subscribe_logit_effect": 0.05,
+    "true_latency_multiplier": {"web_desktop": 1.03, "web_mobile": 1.03, "ios": 1.03, "android": 1.18}
+  },
+  "loyalty_perk": {
+    "launch_date": "2026-06-01",
+    "states": ["AL", "BA", "CE", "MA", "PB", "PE", "PI", "RN", "SE"],
+    "true_visit_rate_multiplier": 1.05,
+    "true_order_logit_effect": 0.10
+  }
+}

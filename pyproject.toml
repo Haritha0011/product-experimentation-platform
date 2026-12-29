@@ -1,0 +1,17 @@
+[tool.ruff]
+line-length = 100
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"analytics/experiment_readout.py" = ["B018"]  # last expression of a cell is its output
+
+[tool.ruff.lint.isort]
+known-first-party = ["analytics", "ingestion", "sessionize"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "spark", "warehouse", "ingestion"]
+filterwarnings = ["ignore::FutureWarning", "ignore::DeprecationWarning"]
