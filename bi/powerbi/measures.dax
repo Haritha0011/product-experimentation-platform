@@ -1,0 +1,68 @@
+DEFINE
+    // ---- Checkout experiment ----
+    MEASURE fct_experiment_exposures[Users in test] = COUNTROWS ( fct_experiment_exposures )
+    MEASURE fct_experiment_exposures[Users old] =
+        CALCULATE ( [Users in test], fct_experiment_exposures[variant] = "control" )
+    MEASURE fct_experiment_exposures[Users new] =
+        CALCULATE ( [Users in test], fct_experiment_exposures[variant] = "treatment" )
+    MEASURE fct_experiment_exposures[Conversion old] =
+        CALCULATE ( AVERAGE ( fct_experiment_exposures[converted_7d] ), fct_experiment_exposures[variant] = "control" )
+    MEASURE fct_experiment_exposures[Conversion new] =
+        CALCULATE ( AVERAGE ( fct_experiment_exposures[converted_7d] ), fct_experiment_exposures[variant] = "treatment" )
+
+    // Lift is in percentage points: 1.3 means 67.3% became 68.6%.
+    MEASURE fct_experiment_exposures[Lift pts] = 100 * ( [Conversion new] - [Conversion old] )
+    MEASURE fct_experiment_exposures[Lift std error] =
+        100 * SQRT (
+            DIVIDE ( [Conversion old] * ( 1 - [Conversion old] ), [Users old] )
+                + DIVIDE ( [Conversion new] * ( 1 - [Conversion new] ), [Users new] )
+        )
+    MEASURE fct_experiment_exposures[Lift low] = [Lift pts] - 1.96 * [Lift std error]
+    MEASURE fct_experiment_exposures[Lift high] = [Lift pts] + 1.96 * [Lift std error]
+    MEASURE fct_experiment_exposures[Lift p-value] =
+        2 * ( 1 - NORM.S.DIST ( ABS ( DIVIDE ( [Lift pts], [Lift std error] ) ), TRUE () ) )
+
+    // Sample ratio mismatch: below 0.001 would mean the 50/50 split is broken.
+    MEASURE fct_experiment_exposures[Split check p-value] =
+        CHISQ.DIST.RT ( DIVIDE ( ( [Users new] - [Users old] ) ^ 2, [Users in test] ), 1 )
+
+    // Latency change is in percent of the old checkout. The agreed limit is +5.
+    MEASURE fct_experiment_exposures[Latency old ms] =
+        CALCULATE ( AVERAGE ( fct_experiment_exposures[checkout_latency_ms] ), fct_experiment_exposures[variant] = "control" )
+    MEASURE fct_experiment_exposures[Latency new ms] =
+        CALCULATE ( AVERAGE ( fct_experiment_exposures[checkout_latency_ms] ), fct_experiment_exposures[variant] = "treatment" )
+    MEASURE fct_experiment_exposures[Latency change pct] =
+        100 * DIVIDE ( [Latency new ms] - [Latency old ms], [Latency old ms] )
+    MEASURE fct_experiment_exposures[Latency std error pct] =
+        VAR sd_old = CALCULATE ( STDEV.S ( fct_experiment_exposures[checkout_latency_ms] ), fct_experiment_exposures[variant] = "control" )
+        VAR sd_new = CALCULATE ( STDEV.S ( fct_experiment_exposures[checkout_latency_ms] ), fct_experiment_exposures[variant] = "treatment" )
+        RETURN
+            100 * DIVIDE (
+                SQRT ( DIVIDE ( sd_old ^ 2, [Users old] ) + DIVIDE ( sd_new ^ 2, [Users new] ) ),
+                [Latency old ms]
+            )
+    MEASURE fct_experiment_exposures[Latency low] = [Latency change pct] - 1.96 * [Latency std error pct]
+    MEASURE fct_experiment_exposures[Latency high] = [Latency change pct] + 1.96 * [Latency std error pct]
+
+    // ---- Funnel, growth, retention, subscriptions ----
+    MEASURE mart_funnel_steps[Sessions at step] = SUM ( mart_funnel_steps[sessions] )
+    MEASURE mart_growth_daily[Total net revenue] = SUM ( mart_growth_daily[net_revenue] )
+    MEASURE mart_growth_daily[Latest MAU] =
+        MAXX ( TOPN ( 1, mart_growth_daily, mart_growth_daily[date_day], DESC ), mart_growth_daily[mau] )
+    MEASURE mart_growth_daily[Average stickiness] = AVERAGE ( mart_growth_daily[stickiness] )
+    MEASURE mart_cohort_retention[Retention] = AVERAGE ( mart_cohort_retention[retention_rate] )
+    MEASURE mart_subscription_monthly[Monthly churn] =
+        DIVIDE (
+            SUMX ( mart_subscription_monthly, mart_subscription_monthly[churn_rate] * mart_subscription_monthly[active_at_start] ),
+            SUM ( mart_subscription_monthly[active_at_start] )
+        )
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_platform[platform],
+    "Users", [Users in test],
+    "Lift pts", ROUND ( [Lift pts], 1 ),
+    "Lift low", ROUND ( [Lift low], 1 ),
+    "Lift high", ROUND ( [Lift high], 1 ),
+    "Latency change pct", ROUND ( [Latency change pct], 1 )
+)

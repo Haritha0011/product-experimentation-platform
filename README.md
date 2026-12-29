@@ -80,7 +80,7 @@ flowchart LR
 | Warehouse | `dbt/`, `warehouse/` | 24 models, 65 data tests and a unit test; 3 incremental models that absorb late data |
 | Orchestration | `airflow/` | Daily DAG with a local mode and a cloud mode |
 | Statistics | `analytics/` | `stats.py`, the [executed notebook](analytics/experiment_readout.ipynb) and the [test design](docs/experiment_design.md) |
-| BI | `bi/` | Dashboard extracts and the [Power BI build guide](bi/POWER_BI.md) |
+| BI | `bi/` | Dashboard extracts, a Power BI source workbook and its [build guide](bi/POWER_BI.md) |
 | CI | `.github/workflows/ci.yml` | Lint, unit tests, a 20,000-user build with all dbt tests, and a DAG import check |
 
 Details worth a look:

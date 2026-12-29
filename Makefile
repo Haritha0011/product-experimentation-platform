@@ -16,6 +16,7 @@ dbt:
 readout:
 	bash analytics/run_readout.sh
 	python bi/export_dashboard_data.py
+	python bi/export_powerbi_workbook.py
 test:
 	pytest -q
 lint:

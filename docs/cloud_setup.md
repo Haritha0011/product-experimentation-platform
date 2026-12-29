@@ -17,4 +17,4 @@ is enough. Set a budget alert first.
    ```
 4. **Airflow.** Set `PIPELINE_TARGET=cloud` in `.env` and start the compose file. The DAG then uploads,
    triggers Databricks, loads Snowflake and runs dbt there.
-5. **Power BI.** Connect with the `reporter` role and follow `bi/POWER_BI.md`.
+5. **Power BI.** See the last section of `bi/POWER_BI.md`.
