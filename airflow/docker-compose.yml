@@ -1,0 +1,25 @@
+# Local demo: scheduler, API server and metadata DB in one container.
+# Open http://localhost:8080. The admin password is printed in the logs on first start.
+services:
+  airflow:
+    build:
+      context: ..
+      dockerfile: airflow/Dockerfile
+    command: standalone
+    ports: ["8080:8080"]
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/airflow/dags
+      PROJECT_DIR: /opt/project
+      PIPELINE_BIN: /opt/pipeline/bin
+      DUCKDB_PATH: /opt/project/data/warehouse.duckdb
+      DBT_PROFILES_DIR: /opt/project/dbt
+    volumes:
+      - ..:/opt/project
+      - airflow-home:/opt/airflow
+
+volumes:
+  airflow-home:
