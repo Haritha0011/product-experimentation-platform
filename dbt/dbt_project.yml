@@ -1,0 +1,36 @@
+name: product_experimentation
+version: "1.0.0"
+config-version: 2
+profile: product_experimentation
+
+model-paths: ["models"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+vars:
+  experiment_name: checkout_redesign_v1
+  experiment_start: "2026-04-06"
+  experiment_enrol_end: "2026-05-10"
+  experiment_end: "2026-05-17"
+  loyalty_launch: "2026-06-01"
+  # Days of already-loaded data that incremental runs rebuild, to absorb late events.
+  incremental_lookback_days: 3
+
+models:
+  product_experimentation:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  product_experimentation:
+    +schema: staging
+    +column_types:
+      state: varchar(2)

@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar dimension.
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: dim_users
+    description: One row per user with acquisition, lifecycle stage and lifetime value.
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: lifecycle_stage
+        data_tests:
+          - accepted_values:
+              arguments: {values: [subscriber, churned_subscriber, buyer, non_buyer]}
+  - name: fct_orders
+    description: One row per order, net of discounts and refunds. Incremental.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_users'), field: user_id}
+      - name: order_date
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_day}
+  - name: fct_subscriptions
+    description: One row per subscription.
+    columns:
+      - name: subscription_id
+        data_tests: [unique, not_null]
+  - name: fct_experiment_exposures
+    description: One row per enrolled user with outcomes, guardrails and CUPED covariates.
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_users'), field: user_id}
+      - name: variant
+        data_tests: [not_null]
+      - name: checkout_latency_ms
+        data_tests: [not_null]
+  - name: mart_funnel_daily
+    description: Funnel step counts per day and device.
+  - name: mart_growth_daily
+    description: DAU, WAU, MAU, stickiness, signups and revenue per day.
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: mart_cohort_retention
+    description: Weekly retention by signup month, weeks 0 to 12.
+    columns:
+      - name: retention_rate
+        data_tests: [not_null]
+  - name: mart_subscription_monthly
+    description: Subscriber counts, churn and MRR per month and tier.
+  - name: mart_loyalty_state_week
+    description: State-by-week order panel for the loyalty perk difference-in-differences.
+    columns:
+      - name: is_treated_region
+        data_tests: [not_null]

@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: One row per registered user.
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: signup_ts
+        data_tests: [not_null]
+      - name: state
+        data_tests:
+          - relationships:
+              arguments: {to: ref('state_regions'), field: state}
+  - name: stg_events
+    description: One row per clickstream event, with its session id.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: session_id
+        data_tests: [not_null]
+      - name: event_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [page_view, product_view, add_to_cart, checkout_start, order_complete, subscribe]
+  - name: stg_sessions
+    description: One row per 30-minute-inactivity session.
+    columns:
+      - name: session_id
+        data_tests: [unique, not_null]
+  - name: stg_orders
+    description: One row per order, amounts cast to decimals (BRL).
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_users'), field: user_id}
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [completed, cancelled]}
+      - name: payment_type
+        data_tests:
+          - accepted_values:
+              arguments: {values: [credit_card, boleto, voucher, debit_card]}
+  - name: stg_refunds
+    description: One row per refund.
+    columns:
+      - name: refund_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_orders'), field: order_id}
+  - name: stg_support_tickets
+    description: One row per support ticket.
+    columns:
+      - name: ticket_id
+        data_tests: [unique, not_null]
+  - name: stg_subscription_events
+    description: Subscription lifecycle events (started, renewed, cancelled).
+    columns:
+      - name: subscription_id
+        data_tests: [not_null]
+      - name: event_type
+        data_tests:
+          - accepted_values:
+              arguments: {values: [started, renewed, cancelled]}
+      - name: tier
+        data_tests:
+          - accepted_values:
+              arguments: {values: [basic, plus, premium]}
+  - name: stg_experiment_exposures
+    description: One row per logged checkout exposure. A user can have many.
+    columns:
+      - name: exposure_id
+        data_tests: [unique, not_null]
+      - name: variant
+        data_tests:
+          - accepted_values:
+              arguments: {values: [control, treatment]}
+  - name: stg_user_features
+    description: One row per user with engagement features computed in Spark.
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]

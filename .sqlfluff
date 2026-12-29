@@ -1,0 +1,21 @@
+[sqlfluff]
+dialect = duckdb
+templater = dbt
+# long_lines is measured after dbt macros expand, and the rest flag deliberate style choices.
+exclude_rules =
+    layout.long_lines,
+    references.keywords,
+    references.qualification,
+    ambiguous.column_count,
+    ambiguous.column_references,
+    structure.join_condition_order,
+    structure.column_order
+[sqlfluff:templater:dbt]
+project_dir = dbt
+profiles_dir = dbt
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = lower

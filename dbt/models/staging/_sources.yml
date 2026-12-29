@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw files landed in S3 plus the curated output of the Spark sessionization job.
+    schema: raw
+    config:
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 26, period: hour}
+        error_after: {count: 50, period: hour}
+    tables:
+      - name: users
+      - name: orders
+      - name: refunds
+      - name: support_tickets
+      - name: subscription_events
+      - name: experiment_exposures
+      - name: events
+        description: Clickstream events after Spark deduplication, bot filtering and sessionization.
+      - name: sessions
+      - name: user_features
