@@ -6,6 +6,8 @@ services:
       context: ..
       dockerfile: airflow/Dockerfile
     command: standalone
+    # On Linux, run with AIRFLOW_UID=$(id -u) so the container can write to the mounted repo.
+    user: "${AIRFLOW_UID:-50000}:0"
     ports: ["8080:8080"]
     env_file:
       - path: ../.env

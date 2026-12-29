@@ -122,9 +122,8 @@ For S3, Databricks and Snowflake, follow [docs/cloud_setup.md](docs/cloud_setup.
 
 ## Limits
 
-- The cloud path has been checked only without accounts: the dbt project builds and passes its tests on a local
-  Snowflake emulator, the S3 upload is tested against a mock, and the Databricks notebook has not
-  been run.
+- The cloud path has not run against real accounts yet. The dbt project builds and passes its tests on a local
+  Snowflake emulator, and the S3 upload is tested against a mock. The Databricks notebook has not been run.
 - Nine treated states out of 27 is a small number of clusters. The DiD uses state-clustered errors, and
   a permutation test agrees (p = 0.002).
 - Real launches have confounders this simulation leaves out, such as the June festivals in the Northeast.
