@@ -61,6 +61,7 @@ accounts went quiet.
 ## Power BI report
 
 Two pages, built from [`bi/powerbi/product_experimentation.xlsx`](bi/powerbi/product_experimentation.xlsx).
+The `.pbix` itself is not in the repo; [`bi/POWER_BI.md`](bi/POWER_BI.md) has the steps to rebuild it.
 
 **Experiment readout.** Headline conversion, lift and p-value, the guardrail table, and lift and latency
 change by platform. The memo above has the confidence intervals.

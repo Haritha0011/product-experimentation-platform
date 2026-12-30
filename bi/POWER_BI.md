@@ -151,7 +151,8 @@ Add a page named `Retention`.
 ## 8. Finish
 
 1. Save. Take a screenshot of each page.
-2. Put the `.pbix` in `bi/powerbi/` and the screenshots in `docs/figures/`, and show them in the README.
+2. Put the screenshots in `docs/figures/` and show them in the README. The `.pbix` stays out of this repo because
+   Power BI saves your Windows username and folder paths inside it.
 
 You don't need to publish online for a portfolio. The file and the screenshots are enough.
 
