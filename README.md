@@ -1,4 +1,4 @@
-# Product experimentation platform
+# E-Commerce Checkout & Growth Analytics Platform
 
 [![CI](https://github.com/Haritha0011/product-experimentation-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Haritha0011/product-experimentation-platform/actions/workflows/ci.yml)
 
