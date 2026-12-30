@@ -119,6 +119,10 @@ def main():
             df[c] = df[c].dt.date
         for row in df.astype(object).where(df.notna(), None).itertuples(index=False):
             ws.append(list(row))
+        for c in dates:
+            col = df.columns.get_loc(c) + 1
+            for (cell,) in ws.iter_rows(min_row=2, min_col=col, max_col=col):
+                cell.number_format = "mm-dd-yy"  # Excel's built-in short date, not a custom format
         ws.add_table(Table(displayName=name, ref=ws.dimensions))
         ws.freeze_panes = "A2"
         print(f"{name}: {len(df):,} rows")

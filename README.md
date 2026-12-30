@@ -58,6 +58,20 @@ accounts went quiet.
 
 ![Event study](docs/figures/loyalty_event_study.png)
 
+## Power BI report
+
+Two pages, built from [`bi/powerbi/product_experimentation.xlsx`](bi/powerbi/product_experimentation.xlsx).
+
+**Experiment readout.** Headline conversion, lift and p-value, the guardrail table, and lift and latency
+change by platform. The memo above has the confidence intervals.
+
+![Power BI experiment page with headline cards, guardrail table, and lift and latency bars by platform](docs/figures/power_bi_experiment.png)
+
+**Funnel, growth and retention.** Sessions reaching each step from visit to subscribe, monthly active users, and
+weekly retention by signup month. Active users climb in January because the 28-day window is still filling.
+
+![Power BI page with the session funnel, monthly active users and retention curves](docs/figures/power_bi_funnel_growth_retention.png)
+
 ## How it fits together
 
 ```mermaid

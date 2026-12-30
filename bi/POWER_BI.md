@@ -3,7 +3,8 @@
 A click-by-click guide for a first Power BI report. It needs only Power BI Desktop (free, Windows)
 and one Excel file. No Snowflake account. Allow about an hour.
 
-You will build three pages: the experiment readout, funnel and growth, and retention.
+You will build three pages: the experiment readout, funnel and growth, and retention. The report shown in
+the [README](../README.md#power-bi-report) is a shorter two-page version.
 
 ## 1. Get the files
 
@@ -27,7 +28,14 @@ If you don't have Power BI Desktop, install it from the Microsoft Store.
    `dim_date`, `dim_platform`, `fct_experiment_exposures`, `guardrails`, `mart_cohort_retention`,
    `mart_funnel_steps`, `mart_growth_daily`, `mart_subscription_monthly`
 4. Click **Load** and wait for it to finish.
-5. Save the file as `product_experimentation.pbix`.
+5. Check the dates. Open **Table view** (left edge). If any of these columns shows whole numbers such as
+   46027, click it and set **Column tools > Data type** to **Date**. The numbers are Excel's way of
+   storing dates, so nothing is lost.
+   - `dim_date`: `date_day` and `month_start`
+   - `fct_experiment_exposures`: `first_exposure_date`
+   - `mart_funnel_steps`: `session_date`
+   - `mart_growth_daily`: `date_day`
+6. Save the file as `product_experimentation.pbix`.
 
 **Check:** the **Data** pane on the right lists the eight tables.
 
